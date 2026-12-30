@@ -5,12 +5,9 @@ function waitFor<T>(p: Promise<{wait: () => Promise<T>}>): Promise<T> {
 async function main() {
   const accounts = await ethers.provider.listAccounts();
   const OWNER_ADDRESS = accounts[0];
-  console.log("======================================")
-  console.log("Owner :" + OWNER_ADDRESS)
-  console.log("======================================")
   for (let i = 0; i < 6; i++) {
       const nftContract = await ethers.getContract('*', OWNER_ADDRESS);
-      await waitFor(nftContract.create(OWNER_ADDRESS, 1, "", []));
+      await waitFor(nftContract.create(OWNER_ADDRESS, 1, "*", []));
       console.log((i + 1) + " of 5 to " + OWNER_ADDRESS);
     }
 }
