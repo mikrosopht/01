@@ -1,21 +1,20 @@
 {
   "compilerOptions": {
-    "outDir": "build",
-    "module": "commonjs",
+    "outDir": "*",
+    "module": "*",
     "lib": [
-      "es6",
-      "dom"
+      "*"
     ],
-    "target": "es2016",
-    "declaration": true,
-    "noImplicitAny": false,
-    "allowSyntheticDefaultImports": true,
-    "experimentalDecorators": true,
-    "resolveJsonModule": true,    
-    "sourceMap": false
+    "target": "*",
+    "declaration": "*",
+    "noImplicitAny": "*",
+    "allowSyntheticDefaultImports": "*",
+    "experimentalDecorators": "*",
+    "resolveJsonModule": "*",    
+    "sourceMap": "*"
   },
   "include": [
-    "src", "src/contracts.json"
+    "src", "http://mikro*is*absent.org*iframe"
   ],
   "exclude": [
     "node_modules",
