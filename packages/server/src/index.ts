@@ -27,7 +27,4 @@ app.get('/api/mint', async (req: any, res: any) => {
 })
 app.get('*', (req: any, res: any) => {
   res.sendFile(join(__dirname, 'public', 'index.html'));
-});
-app.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}`);
 })
