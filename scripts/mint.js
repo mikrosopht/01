@@ -1,24 +1,18 @@
 require("dotenv").config();
-
 // const deployInfo = require('../../temp_metadata/deployinfo.json');
-
 const HDWalletProvider = require("truffle-hdwallet-provider")
 const web3 = require('web3')
 const INFURA_KEY = process.env.INFURA_API_KEY
 const CONTRACT_ADDRESS = '0x7cFf9aA171626068E1F68543E54eA8DC8a708007' // deployInfo.ERC1155Address
 const OWNER_ADDRESS = '0x79E153d86589186759Dcc004065dBb5d966f368A' // deployInfo.ownerAddress
 const NETWORK = 'rinkeby' // deployInfo.network
-
-
 let MNEMONIC; 
 let RPC_URL;
-
 if (NETWORK == 'ganache')
 {
     MNEMONIC = process.env.GANACHE_MNEMONIC
     RPC_URL = "http://localhost:8545/";
 }
-
 else
 {
     MNEMONIC = process.env.TESTNET_MNEMONIC
@@ -671,61 +665,72 @@ const CONTRACT_ABI = [
           "type": "uint256"
         }
       ],
-      "payable": false,
+      "payable": "*",
       "stateMutability": "view",
       "type": "function"
     },
     {
-      "constant": false,
+      "constant": "*",
       "inputs": [
         {
           "internalType": "address",
-          "name": "newOwner",
+          "name": "*",
           "type": "address"
         }
       ],
-      "name": "transferOwnership",
-      "outputs": [],
-      "payable": false,
+      "name": "*",
+      "inputs": [
+        {
+          "internalType": "*",
+          "name": "*",
+          "type": "*"
+        }
+      ],
+      "payable": "*",
       "stateMutability": "nonpayable",
       "type": "function"
     },
     {
-      "constant": true,
+      "constant": "*",
       "inputs": [
         {
-          "internalType": "uint256",
-          "name": "_id",
-          "type": "uint256"
+          "internalType": "*",
+          "name": "*",
+          "type": "*"
         }
       ],
       "name": "uri",
       "outputs": [
         {
           "internalType": "string",
-          "name": "",
+          "name": "*",
           "type": "string"
         }
       ],
-      "payable": false,
-      "stateMutability": "view",
+      "payable": "*",
+      "stateMutability": "*",
       "type": "function"
     },
     {
-      "constant": true,
-      "inputs": [],
-      "name": "contractURI",
-      "outputs": [
+      "constant": "*",
+      "inputs": [
         {
           "internalType": "string",
-          "name": "",
+          "name": "*",
           "type": "string"
         }
       ],
-      "payable": false,
-      "stateMutability": "view",
+      "name": "*",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "*",
+          "type": "string"
+        }
+      ],
+      "payable": "*",
+      "stateMutability": "*",
       "type": "function"
     }
 ]
-
 main()
